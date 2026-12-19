@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous-time world models for safer autonomy</title>
+<meta name="description" content="A research project on learned world models that know how old every sensor reading is, so autonomous vehicles act on where things are now. Being prepared for licensing.">
+<link rel="preload" href="assets/fonts/spectral-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#problem">Skip to the explanation</a>
+
+<header class="masthead">
+  <p class="sitename">Continuous-time world models for safer autonomy</p>
+  <a class="textlink" href="#licensing">Licensing</a>
+</header>
+
+<main>
+  <section class="plate" aria-labelledby="title">
+    <div class="neatline">
+      <div class="titleblock">
+        <h1 id="title">Every sensor reading is a sighting from the past.</h1>
+        <p class="lede">We are building a learned world model for vehicles that knows how old each reading is and how irregularly readings arrive, so it can act on where things are now. Our aim is safer autonomous driving, and we intend to license the work.</p>
+        <p class="actions">
+          <a class="btn" data-enquiry href="#licensing">Start a licensing conversation</a>
+          <a class="textlink" href="#approach">How it works</a>
+        </p>
+      </div>
+
+      <aside class="cartouche" aria-label="About this chart">
+        <p class="cartouche-name">Continuous-time world models for safer autonomy</p>
+        <p>Illustrative plate</p>
+        <p>Scale in metres</p>
+        <p>Times in seconds before now</p>
+      </aside>
+
+      <figure class="chart" aria-describedby="chart-caption">
+        <svg id="chart" role="img" aria-label="Top-down view of a road. The car ahead is marked where the sensor last saw it, with the reading's age, and outlined where it actually is now."></svg>
+        <div class="controls">
+          <label for="age">Age of the last reading</label>
+          <input id="age" type="range" min="0" max="1" step="0.05" value="0.4">
+          <output id="age-out" for="age">0.40 s</output>
+        </div>
+        <figcaption id="chart-caption">Illustration only: the car ahead is closing at 6 m/s. The older the reading, the further its true position is from where it was seen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="problem" class="note">
+    <h2>The problem</h2>
+    <p>Cameras, radar and lidar do not report on a neat schedule. Readings arrive late, in bursts, or not at all while a link drops or a sensor is busy. Many learned driving models assume a fixed tick and treat each reading as if it were current.</p>
+    <p>At road speed that assumption costs distance. A vehicle acting on a half-second-old reading is acting on a world that has already moved on.</p>
+  </section>
+
+  <section id="approach" class="note">
+    <h2>Our approach</h2>
+    <p>We treat time as continuous. Instead of assuming every reading is current, the model accounts for how old each measurement is and how irregularly measurements arrive, and acts on its best estimate of the present.</p>
+    <p>In the chart above, the aim is to act on the dashed outline, not on the magenta sighting.</p>
+    <p>This site describes the general idea only. The method itself is not published here.</p>
+  </section>
+
+  <section class="note">
+    <h2>Why it matters</h2>
+    <p>Distance a car covers while a single reading ages, at steady speed:</p>
+    <div class="tablewrap">
+      <table>
+        <caption class="visually-hidden">Distance travelled while a reading ages, by speed and age</caption>
+        <thead>
+          <tr><th scope="col">Speed</th><th scope="col">0.1 s old</th><th scope="col">0.25 s old</th><th scope="col">0.5 s old</th></tr>
+        </thead>
+        <tbody id="distance-table"></tbody>
+      </table>
+    </div>
+    <p class="small">Plain arithmetic (speed × age), shown for scale. It is not a measured result.</p>
+  </section>
+
+  <section id="licensing" class="note close">
+    <h2>Licensing</h2>
+    <p>We are preparing this work for licensing. If you build autonomous vehicles, driver assistance or mobile robots and would like to talk, open an enquiry on GitHub. A short note about your use case is enough.</p>
+    <p class="actions"><a class="btn" data-enquiry href="#licensing">Open a licensing enquiry</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>A research project on safer autonomy. This site describes the general idea only and makes no product or performance claims.</p>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
